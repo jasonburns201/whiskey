@@ -1,11 +1,17 @@
 ﻿{
-    "version":  "1.0.4",
-    "id":  "3f487a925aa4",
+    "version":  "1.0.7",
+    "id":  "6b2d5bbd7926",
     "shaders":  "2e23df24e840",
     "notes":  [
-                  "The ten thousand tiny drawing pieces of every picture are packed into bigger chunks by a thread of their own, so the picture no longer waits for that (about 2 ms a picture before).",
-                  "Same bytes as before: the fix for the flickering from 1.0.3 stays as it is."
+                  "Built on 1.0.4, your best one. The shaders do not have to be made again on any card",
+                  "All cards: the drawing threads get in each other\u0027s way less, and set the same buffers only once",
+                  "All cards: a game thread that waits for its turn gives its processor time to the others",
+                  "All cards: one picture spends at most 3 ms on texture detail, the rest waits for the next picture",
+                  "All cards: the thread that cleans up graphics memory no longer holds up the picture, and new upload memory is ready sooner",
+                  "All cards: when loading finds no free place, it tries again instead of going on",
+                  "FSR frame generation: no flash of an older picture when the camera cuts. XeSS frame generation: a steadier start after a pause. DLSS frame generation is unchanged",
+                  "Playing never takes over leftover test switches"
               ],
-    "built":  "2026-12-25 21:22",
+    "built":  "2026-12-26 12:31",
     "tuned":  true
 }

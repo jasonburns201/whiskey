@@ -13,12 +13,18 @@
 Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Bring your own title files. One Windows download installs the launcher, runtime, shaders, and supporting libraries.
 
 <!-- whiskey:release:start -->
-## What's new in 1.0.4
+## What's new in 1.0.7
 
-- A dedicated worker batches small draw-data pieces into larger chunks. Previously, the frame waited on this work, which the build notes put at about 2 ms per frame.
-- The worker preserves the draw data byte for byte, retaining the 1.0.3 flicker fix.
+- Built on 1.0.4, your best one. The shaders do not have to be made again on any card
+- All cards: the drawing threads get in each other's way less, and set the same buffers only once
+- All cards: a game thread that waits for its turn gives its processor time to the others
+- All cards: one picture spends at most 3 ms on texture detail, the rest waits for the next picture
+- All cards: the thread that cleans up graphics memory no longer holds up the picture, and new upload memory is ready sooner
+- All cards: when loading finds no free place, it tries again instead of going on
+- FSR frame generation: no flash of an older picture when the camera cuts. XeSS frame generation: a steadier start after a pause. DLSS frame generation is unchanged
+- Playing never takes over leftover test switches
 
-[Earlier changes](CHANGELOG.md) · [Source for 1.0.4](source/1.0.4/Whiskey-1.0.4-source.zip)
+[Earlier changes](CHANGELOG.md) · [Source for 1.0.7](source/1.0.7/Whiskey-1.0.7-source.zip)
 <!-- whiskey:release:end -->
 
 ## Get running
@@ -32,17 +38,17 @@ Already using the older PowerShell updater? Close Whiskey and place the download
 <!-- whiskey:stats:start -->
 ## Benchmark performance
 
-Latest completed **virage-reference** run matching the released runtime's SHA-256. Finished 2026-12-26 04:33 UTC.
+Latest completed **virage-reference** run matching the released runtime's SHA-256. Finished 2026-12-26 19:42 UTC.
 
 | Average FPS | Median FPS | 1% low FPS | P95 frame time | P99 frame time |
 | ---: | ---: | ---: | ---: | ---: |
-| **19.0** | **19.5** | **9.4** | 80.3 ms | 95.3 ms |
+| **21.0** | **21.4** | **10.7** | 71.0 ms | 83.8 ms |
 
 **Test settings:** AMD Ryzen 5 3600X 6-Core Processor (12 threads), NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss performance, frame generation off.
 
 [Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
 
-**Development totals:** 13 versioned local builds · 111 compiled shaders in the runtime package.
+**Development totals:** 14 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>
