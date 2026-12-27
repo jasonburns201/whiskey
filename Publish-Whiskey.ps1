@@ -43,6 +43,7 @@ foreach ($name in 'Whiskey.exe','vodka.exe') {
     $stream = [IO.File]::OpenRead($payload["release/$name"])
     try { if ($stream.ReadByte() -ne 77 -or $stream.ReadByte() -ne 90) { throw "Invalid executable: $name" } }
     finally { $stream.Dispose() }
+    if ((Get-Item -LiteralPath $payload["release/$name"]).Length -ge 100MB) { throw "$name is over GitHub's limit of 100 MB for one file. Tell Claude." }
 }
 $sourceDest = "source/$Version/Whiskey-$Version-source.zip"
 $builderDest = "source/$Version/Build-Whiskey.ps1"
@@ -52,13 +53,16 @@ foreach ($folder in 'Whiskey newest','Whiskey\updates') {
     if (!(Test-Path -LiteralPath $manifest)) { continue }
     $next = Read-JsonFile $manifest
     if ($next.version -ne $Version -or $next.id -ne $meta.id) { continue }
-    foreach ($name in 'source.zip','Build-Whiskey.ps1') {
+    # (1.1.0 and newer: the section for older graphics cards has its source in a second archive.)
+    $archives = @('source.zip','source-older.zip' | Where-Object { $next.files.$_ })
+    foreach ($name in $archives + 'Build-Whiskey.ps1') {
         if ((Get-Sha256 (Join-Path $source $name)) -ne $next.files.$name) {
             throw "The checksum for $folder\$name does not match its manifest."
         }
     }
     $payload[$sourceDest] = Join-Path $source 'source.zip'
     $payload[$builderDest] = Join-Path $source 'Build-Whiskey.ps1'
+    if ($archives -contains 'source-older.zip') { $payload["source/$Version/Whiskey-$Version-source-older.zip"] = Join-Path $source 'source-older.zip' }
     break
 }
 if (!$payload.Contains($sourceDest) -and (!((Test-Path -LiteralPath (Join-Path $repo $sourceDest))) -or $previous.id -ne $meta.id)) {
@@ -80,7 +84,7 @@ foreach ($path in $changed) {
     Copy-Item -LiteralPath $payload[$path] -Destination $target -Force
 }
 & (Join-Path $repo 'docs\Update-Readme.ps1') -LocalProject $gta
-$paths = @($payload.Keys) + @('README.md','CHANGELOG.md','Publish-Whiskey.ps1','docs/testing-stats.json','docs/BENCHMARK.md','docs/BUILD.md','docs/CREDITS.md')
+$paths = @($payload.Keys) + @('README.md','CHANGELOG.md','Publish-Whiskey.ps1','installer/publish.sh','docs/testing-stats.json','docs/BENCHMARK.md','docs/BUILD.md','docs/CREDITS.md')
 Invoke-Git add -- @paths
 & git -C $repo diff --cached --quiet -- @paths
 if ($LASTEXITCODE -eq 1) { Invoke-Git commit --only -m "Publish Whiskey $Version" -- @paths }

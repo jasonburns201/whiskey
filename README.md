@@ -13,19 +13,14 @@
 Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Bring your own title files. One Windows download installs the launcher, runtime, shaders, and supporting libraries.
 
 <!-- whiskey:release:start -->
-## What's new in 1.0.7
+## What's new in 1.1.0
 
-- Smoother driving on the maintainer's PC (Ryzen 5 3600X, RTX 3070 Ti). Pauses over 100 ms fell from 7.1 to 1.7 a minute against 1.0.4, and average FPS rose from 19.0 to 21.0. That is one run each, and other programs were slightly quieter during the 1.0.7 run.
-- **Shader cache:** keep it. This update does not require shaders to be prepared again on any graphics card.
-- **All cards:** a frame spends at most 3 ms on texture detail, and the rest waits for the next frame. In the test's fast-drive route this appeared to account for most of the improvement.
-- **All cards:** recording threads interfere with each other less, queued game threads give up their processor time while waiting, input buffers are set only when they change, and graphics memory cleanup no longer holds up the frame.
-- **All cards:** a loading turn that finds no free slot is retried.
-- **FSR frame generation:** a camera cut shows the current picture instead of an older one. **XeSS frame generation:** it resumes from the second frame with inputs after a pause. Neither has been tested in play yet.
-- **GeForce RTX 20, 30, 40 and 50:** DLSS frame generation is unchanged. RTX 40 and 50, Radeon and Arc cards have not been tested by the maintainer.
-- Test switches left over from a benchmark no longer reach normal play.
-- Based on 1.0.4. The changes from the unpublished 1.0.5 and 1.0.6 builds are not included.
+- 1.0.8 with a wall between graphics cards. One Whiskey for every card: code that only some cards need is asleep unless that card is found at the start. On GTX 16, RTX, RX 6000 and newer the shaders do not have to be made again
+- GTX 9 and 10, RX 400, 500, Vega and 5000: a section of their own (from Vodka Legacy) that also draws what was missing. It turns on by itself. These cards make their shaders once more
+- Cards with more than 8 GB: shaders the game has never drawn stay on the disk longer, so the world gets the PC's memory first
+- All cards: the card check in PC Setup says whether the card's section is there
 
-[Earlier changes](CHANGELOG.md) · [Source for 1.0.7](source/1.0.7/Whiskey-1.0.7-source.zip)
+[Earlier changes](CHANGELOG.md) · [Source for 1.1.0](source/1.1.0/Whiskey-1.1.0-source.zip)
 <!-- whiskey:release:end -->
 
 ## Get running
@@ -39,17 +34,17 @@ Already using the older PowerShell updater? Close Whiskey and place the download
 <!-- whiskey:stats:start -->
 ## Benchmark performance
 
-Latest completed **virage-reference** run matching the released runtime's SHA-256. Finished 2026-12-26 19:42 UTC.
+Latest completed **virage-reference** run matching the released runtime's SHA-256. Finished 2026-12-27 08:27 UTC.
 
 | Average FPS | Median FPS | 1% low FPS | P95 frame time | P99 frame time |
 | ---: | ---: | ---: | ---: | ---: |
-| **21.0** | **21.4** | **10.7** | 71.0 ms | 83.8 ms |
+| **17.1** | **17.7** | **8.5** | 91.8 ms | 109.0 ms |
 
 **Test settings:** AMD Ryzen 5 3600X 6-Core Processor (12 threads), NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss performance, frame generation off.
 
 [Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
 
-**Development totals:** 14 versioned local builds · 111 compiled shaders in the runtime package.
+**Development totals:** 16 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>

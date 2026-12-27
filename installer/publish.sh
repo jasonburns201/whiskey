@@ -14,6 +14,8 @@ notes="$RUNNER_TEMP/whiskey-notes.md"
 files=(installer/Whiskey.exe "$RUNNER_TEMP/install.json")
 source="source/$version/Whiskey-$version-source.zip"
 if [[ -f "$source" ]]; then files+=("$source"); fi
+older="source/$version/Whiskey-$version-source-older.zip"
+if [[ -f "$older" ]]; then files+=("$older"); fi
 gh release create "$tag" "${files[@]}" --draft --target "$GITHUB_SHA" --title "Whiskey $version" --notes-file "$notes"
 gh release edit "$tag" --draft=false --latest
 

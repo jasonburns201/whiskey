@@ -1,17 +1,13 @@
 ﻿{
-    "version":  "1.0.7",
-    "id":  "6b2d5bbd7926",
+    "version":  "1.1.0",
+    "id":  "ebdcd9570c01",
     "shaders":  "2e23df24e840",
     "notes":  [
-                  "Built on 1.0.4, your best one. The shaders do not have to be made again on any card",
-                  "All cards: the drawing threads get in each other\u0027s way less, and set the same buffers only once",
-                  "All cards: a game thread that waits for its turn gives its processor time to the others",
-                  "All cards: one picture spends at most 3 ms on texture detail, the rest waits for the next picture",
-                  "All cards: the thread that cleans up graphics memory no longer holds up the picture, and new upload memory is ready sooner",
-                  "All cards: when loading finds no free place, it tries again instead of going on",
-                  "FSR frame generation: no flash of an older picture when the camera cuts. XeSS frame generation: a steadier start after a pause. DLSS frame generation is unchanged",
-                  "Playing never takes over leftover test switches"
+                  "1.0.8 with a wall between graphics cards. One Whiskey for every card: code that only some cards need is asleep unless that card is found at the start. On GTX 16, RTX, RX 6000 and newer the shaders do not have to be made again",
+                  "GTX 9 and 10, RX 400, 500, Vega and 5000: a section of their own (from Vodka Legacy) that also draws what was missing. It turns on by itself. These cards make their shaders once more",
+                  "Cards with more than 8 GB: shaders the game has never drawn stay on the disk longer, so the world gets the PC\u0027s memory first",
+                  "All cards: the card check in PC Setup says whether the card\u0027s section is there"
               ],
-    "built":  "2026-12-26 12:31",
+    "built":  "2026-12-27 01:02",
     "tuned":  true
 }
