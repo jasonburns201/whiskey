@@ -8,6 +8,9 @@ pwsh -NoProfile -File docs/Update-Readme.ps1 -NotesFile "$features"
 notes="$RUNNER_TEMP/whiskey-notes.md"
 {
   printf 'Download **[Whiskey.exe](https://github.com/%s/releases/download/%s/Whiskey.exe)** and open it. It installs the launcher, runtime, shaders, and supporting libraries.\n\n' "$GITHUB_REPOSITORY" "$tag"
+  if [[ "$version" == "1.1.1" ]]; then
+    printf '### Automatic updates\n\nReplace your previous Whiskey.exe download once to get the new checkbox. Automatic updates start enabled. Turn them off to stay on your installed version, or choose **Update now & launch** for a one-time check.\n\n'
+  fi
   cat "$features"
   printf '\n[Full changelog](https://github.com/%s/blob/%s/CHANGELOG.md)\n' "$GITHUB_REPOSITORY" "$GITHUB_SHA"
 } > "$notes"

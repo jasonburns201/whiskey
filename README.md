@@ -27,7 +27,7 @@ Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Br
 
 1. **Download and open [Whiskey.exe](https://github.com/jasonburns201/whiskey/releases/latest/download/Whiskey.exe).** It verifies the release files, installs them under `%LOCALAPPDATA%\Whiskey\run`, and sets up WebView2 if needed.
 2. **Choose your title folder** in the launcher. Open **System → Runtimes** for graphics-card-specific components.
-3. **Use the same executable next time.** It checks for updates and repairs missing or changed managed files before launch.
+3. **Choose automatic updates.** Leave the checkbox on to check and repair files at launch. Turn it off to use your installed version. **Update now & launch** checks once and saves your preference. If your copy has no checkbox, download the latest Whiskey.exe once and replace your old download.
 
 Already using the older PowerShell updater? Close Whiskey and place the downloaded executable one level above your existing `run` folder to update in place.
 
@@ -52,7 +52,7 @@ Latest completed **virage-reference** run matching the released runtime's SHA-25
 
 | Component | Requirement |
 | --- | --- |
-| OS and processor | Windows 10 or 11 x64. The download is built for AMD Ryzen 3000 and newer. It can close with an illegal instruction error on Intel processors, which need [a build of their own](docs/BUILD.md) (x86-64-v3 with AVX2). |
+| OS and processor | Windows 10 or 11 x64. Version 1.1.1 targets AMD and Intel processors with x86-64-v3 and AVX2. |
 | Graphics | Upstream lists NVIDIA RTX or AMD Radeon RX 6000 and newer, with at least 8 GB VRAM. Radeon support is experimental. |
 | Direct3D | Shader Model 6.6, enhanced barriers, Resource Binding Tier 3, and 32-lane waves. |
 | Game data | Supply your own compatible Xbox Series title files. |

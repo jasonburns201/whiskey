@@ -193,6 +193,9 @@ func update(root string) error {
 	}
 	sort.Strings(names)
 	// Replace each verified file atomically. An interrupted update is repaired before the next launch.
+	if e = os.WriteFile(filepath.Join(root, "update.pending"), nil, 0600); e != nil {
+		return e
+	}
 	for _, name := range names {
 		dest := filepath.Join(run, name)
 		if e = os.MkdirAll(filepath.Dir(dest), 0755); e != nil {
@@ -201,6 +204,9 @@ func update(root string) error {
 		if e = os.Rename(pending[name], dest); e != nil {
 			return fmt.Errorf("close Whiskey and the game, then retry: %w", e)
 		}
+	}
+	if e = os.Remove(filepath.Join(root, "update.pending")); e != nil {
+		return e
 	}
 	fmt.Println("Whiskey", m.Version, "is ready.")
 	return nil
@@ -243,6 +249,86 @@ func ensureWebView() error {
 	}
 	return exec.Command(path, "/silent", "/install").Run()
 }
+func needsInstall(root string) bool {
+	if _, err := os.Stat(filepath.Join(root, "update.pending")); !os.IsNotExist(err) {
+		return true
+	}
+	for _, file := range []string{"Whiskey.exe", "vodka.exe"} {
+		info, err := os.Stat(filepath.Join(root, "run", file))
+		if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
+			return true
+		}
+	}
+	return false
+}
+
+func launchOptions(root string) (bool, bool, error) {
+	flag := filepath.Join(root, "auto-update.off")
+	_, err := os.Stat(flag)
+	if err != nil && !os.IsNotExist(err) {
+		return false, false, err
+	}
+	enabled := os.IsNotExist(err)
+	ps := filepath.Join(os.Getenv("SystemRoot"), "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+	cmd := exec.Command(ps, "-NoProfile", "-STA", "-Command", `
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms
+[Windows.Forms.Application]::EnableVisualStyles()
+$window = New-Object Windows.Forms.Form -Property @{
+    Text = 'Whiskey by SoChilla'
+    StartPosition = 'CenterScreen'
+    FormBorderStyle = 'FixedDialog'
+    MaximizeBox = $false
+    ClientSize = New-Object Drawing.Size(360,122)
+}
+$auto = New-Object Windows.Forms.CheckBox -Property @{
+    Text = 'Automatically install updates on launch'
+    Checked = $env:WHISKEY_AUTO -eq 'true'
+    AutoSize = $true
+    Left = 20
+    Top = 20
+}
+$play = New-Object Windows.Forms.Button -Property @{
+    Text = 'Launch Whiskey'
+    DialogResult = 'OK'
+    Left = 184
+    Top = 67
+    Width = 156
+    Height = 34
+}
+$once = New-Object Windows.Forms.Button -Property @{
+    Text = 'Update now && launch'
+    DialogResult = 'Yes'
+    Left = 20
+    Top = 67
+    Width = 156
+    Height = 34
+}
+$window.Controls.AddRange(@($auto,$play,$once))
+$window.AcceptButton = $play
+$result = $window.ShowDialog()
+if ($result -in 'OK','Yes') {
+    Write-Output "$result $($auto.Checked)"
+}
+`)
+	cmd.Env = append(os.Environ(), fmt.Sprintf("WHISKEY_AUTO=%t", enabled))
+	cmd.Stderr = os.Stderr
+	output, err := cmd.Output()
+	if err != nil || len(output) == 0 {
+		return false, false, err
+	}
+	choice := strings.TrimSpace(string(output))
+	auto := strings.HasSuffix(choice, " True")
+	if auto != enabled {
+		if auto {
+			err = os.Remove(flag)
+		} else if err = os.MkdirAll(root, 0755); err == nil {
+			err = os.WriteFile(flag, nil, 0600)
+		}
+	}
+	return true, auto || strings.HasPrefix(choice, "Yes ") || needsInstall(root), err
+}
+
 func main() {
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" {
@@ -254,9 +340,20 @@ func main() {
 	if _, e := os.Stat(filepath.Join(dir, "run", "vodka.exe")); e == nil {
 		root = dir
 	}
-	fmt.Println("Whiskey by SoChilla - checking for updates...")
-	e := update(root)
 	check := len(os.Args) == 2 && os.Args[1] == "--install-only"
+	var e error
+	refresh := true
+	if !check {
+		var launch bool
+		launch, refresh, e = launchOptions(root)
+		if !launch && e == nil {
+			return
+		}
+	}
+	if e == nil && refresh {
+		fmt.Println("Whiskey by SoChilla - checking for updates...")
+		e = update(root)
+	}
 	if e == nil {
 		e = ensureWebView()
 	}
