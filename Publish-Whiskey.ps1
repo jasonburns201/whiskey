@@ -80,7 +80,7 @@ foreach ($path in $changed) {
     Copy-Item -LiteralPath $payload[$path] -Destination $target -Force
 }
 & (Join-Path $repo 'docs\Update-Readme.ps1') -LocalProject $gta
-$paths = @($payload.Keys) + @('README.md','docs/testing-stats.json','docs/BENCHMARK.md')
+$paths = @($payload.Keys) + @('README.md','CHANGELOG.md','Publish-Whiskey.ps1','docs/testing-stats.json','docs/BENCHMARK.md','docs/BUILD.md','docs/CREDITS.md')
 Invoke-Git add -- @paths
 & git -C $repo diff --cached --quiet -- @paths
 if ($LASTEXITCODE -eq 1) { Invoke-Git commit --only -m "Publish Whiskey $Version" -- @paths }

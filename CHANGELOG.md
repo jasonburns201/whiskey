@@ -1,5 +1,17 @@
 # Whiskey changelog
 
+## 1.0.7
+
+- Smoother driving on the maintainer's PC (Ryzen 5 3600X, RTX 3070 Ti). Pauses over 100 ms fell from 7.1 to 1.7 a minute against 1.0.4, and average FPS rose from 19.0 to 21.0. That is one run each, and other programs were slightly quieter during the 1.0.7 run.
+- **Shader cache:** keep it. This update does not require shaders to be prepared again on any graphics card.
+- **All cards:** a frame spends at most 3 ms on texture detail, and the rest waits for the next frame. In the test's fast-drive route this appeared to account for most of the improvement.
+- **All cards:** recording threads interfere with each other less, queued game threads give up their processor time while waiting, input buffers are set only when they change, and graphics memory cleanup no longer holds up the frame.
+- **All cards:** a loading turn that finds no free slot is retried.
+- **FSR frame generation:** a camera cut shows the current picture instead of an older one. **XeSS frame generation:** it resumes from the second frame with inputs after a pause. Neither has been tested in play yet.
+- **GeForce RTX 20, 30, 40 and 50:** DLSS frame generation is unchanged. RTX 40 and 50, Radeon and Arc cards have not been tested by the maintainer.
+- Test switches left over from a benchmark no longer reach normal play.
+- Based on 1.0.4. The changes from the unpublished 1.0.5 and 1.0.6 builds are not included.
+
 ## 1.0.4
 
 - A dedicated worker batches small draw-data pieces into larger chunks. Previously, the frame waited on this work, which the build notes put at about 2 ms per frame.
