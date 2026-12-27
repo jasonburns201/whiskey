@@ -1,13 +1,14 @@
 ﻿{
-    "version":  "1.1.0",
-    "id":  "ebdcd9570c01",
+    "version":  "1.1.1",
+    "id":  "681286af38aa",
     "shaders":  "2e23df24e840",
     "notes":  [
-                  "1.0.8 with a wall between graphics cards. One Whiskey for every card: code that only some cards need is asleep unless that card is found at the start. On GTX 16, RTX, RX 6000 and newer the shaders do not have to be made again",
-                  "GTX 9 and 10, RX 400, 500, Vega and 5000: a section of their own (from Vodka Legacy) that also draws what was missing. It turns on by itself. These cards make their shaders once more",
-                  "Cards with more than 8 GB: shaders the game has never drawn stay on the disk longer, so the world gets the PC\u0027s memory first",
-                  "All cards: the card check in PC Setup says whether the card\u0027s section is there"
+                  "GTX 9 and 10, RX 400, 500, Vega and 5000: a section of their own that is meant to draw what was missing. It turns on by itself on these cards and sleeps on all others. NOT TESTED on such a card yet. These cards make their shaders once more; new since 1.1.0: that goes faster. The first start still takes long, so leave it running",
+                  "GTX 16, RTX, RX 6000 and newer, Intel Arc: the shaders do not have to be made again. 1.1.0 ran as fast as 1.0.7 on an RTX 3070 Ti, with fewer clear stutters",
+                  "All cards: a fix for a rare crash that all earlier versions have, and Whiskey now also runs on Intel processors when it was built on an AMD one",
+                  "All cards: more room for materials (46 MiB more of the card\u0027s memory), and locks that sleep sooner on processors of up to 16 threads",
+                  "All cards: shaders the game has never drawn stay on the disk until enough of the PC\u0027s memory is free. Cards with more than 8 GB keep more memory free for the world"
               ],
-    "built":  "2026-12-27 01:02",
+    "built":  "2026-12-27 02:45",
     "tuned":  true
 }
