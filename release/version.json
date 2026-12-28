@@ -1,14 +1,13 @@
 ﻿{
-    "version":  "1.1.1",
-    "id":  "681286af38aa",
+    "version":  "1.1.2",
+    "id":  "2e5f6c92db2c",
     "shaders":  "2e23df24e840",
     "notes":  [
-                  "GTX 9 and 10, RX 400, 500, Vega and 5000: a section of their own that is meant to draw what was missing. It turns on by itself on these cards and sleeps on all others. NOT TESTED on such a card yet. These cards make their shaders once more; new since 1.1.0: that goes faster. The first start still takes long, so leave it running",
-                  "GTX 16, RTX, RX 6000 and newer, Intel Arc: the shaders do not have to be made again. 1.1.0 ran as fast as 1.0.7 on an RTX 3070 Ti, with fewer clear stutters",
-                  "All cards: a fix for a rare crash that all earlier versions have, and Whiskey now also runs on Intel processors when it was built on an AMD one",
-                  "All cards: more room for materials (46 MiB more of the card\u0027s memory), and locks that sleep sooner on processors of up to 16 threads",
-                  "All cards: shaders the game has never drawn stay on the disk until enough of the PC\u0027s memory is free. Cards with more than 8 GB keep more memory free for the world"
+                  "GTX 9 and 10, RX 400, 500, Vega and 5000, with the game on a hard drive: loading is meant to be faster. Reads take in their neighbours and go in the order they lie on the disk, and if Windows is on an SSD, up to 16 GB of what was loaded is copied there for next time. Nothing changes for games on an SSD",
+                  "GTX 9 and 10, RX 400, 500, Vega and 5000: 6 GB cards such as the GTX 1060 get 192 MB of working memory for the world\u0027s shapes, not 128, important game data stays on the card when it is full, and more damaged reads are tried again",
+                  "NOT TESTED on such a card yet. Their shaders do not have to be made again, but the first start after this update takes some minutes longer",
+                  "GTX 16, RTX, RX 6000 and newer, Intel Arc: nothing new, the same as 1.1.1. The shaders do not have to be made again"
               ],
-    "built":  "2026-12-27 02:45",
+    "built":  "2026-12-28 01:39",
     "tuned":  true
 }

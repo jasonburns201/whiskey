@@ -13,15 +13,14 @@
 Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Bring your own title files. One Windows download installs the launcher, runtime, shaders, and supporting libraries.
 
 <!-- whiskey:release:start -->
-## What's new in 1.1.1
+## What's new in 1.1.2
 
-- GTX 9 and 10, RX 400, 500, Vega and 5000: a section of their own that is meant to draw what was missing. It turns on by itself on these cards and sleeps on all others. NOT TESTED on such a card yet. These cards make their shaders once more; new since 1.1.0: that goes faster. The first start still takes long, so leave it running
-- GTX 16, RTX, RX 6000 and newer, Intel Arc: the shaders do not have to be made again. 1.1.0 ran as fast as 1.0.7 on an RTX 3070 Ti, with fewer clear stutters
-- All cards: a fix for a rare crash that all earlier versions have, and Whiskey now also runs on Intel processors when it was built on an AMD one
-- All cards: more room for materials (46 MiB more of the card's memory), and locks that sleep sooner on processors of up to 16 threads
-- All cards: shaders the game has never drawn stay on the disk until enough of the PC's memory is free. Cards with more than 8 GB keep more memory free for the world
+- GTX 9 and 10, RX 400, 500, Vega and 5000, with the game on a hard drive: loading is meant to be faster. Reads take in their neighbours and go in the order they lie on the disk, and if Windows is on an SSD, up to 16 GB of what was loaded is copied there for next time. Nothing changes for games on an SSD
+- GTX 9 and 10, RX 400, 500, Vega and 5000: 6 GB cards such as the GTX 1060 get 192 MB of working memory for the world's shapes, not 128, important game data stays on the card when it is full, and more damaged reads are tried again
+- NOT TESTED on such a card yet. Their shaders do not have to be made again, but the first start after this update takes some minutes longer
+- GTX 16, RTX, RX 6000 and newer, Intel Arc: nothing new, the same as 1.1.1. The shaders do not have to be made again
 
-[Earlier changes](CHANGELOG.md) · [Source for 1.1.1](source/1.1.1/Whiskey-1.1.1-source.zip)
+[Earlier changes](CHANGELOG.md) · [Source for 1.1.2](source/1.1.2/Whiskey-1.1.2-source.zip)
 <!-- whiskey:release:end -->
 
 ## Get running
@@ -39,7 +38,7 @@ No completed benchmark matching this release binary was found in the saved resul
 
 [Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
 
-**Development totals:** 17 versioned local builds · 111 compiled shaders in the runtime package.
+**Development totals:** 18 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>
