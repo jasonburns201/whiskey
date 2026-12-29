@@ -13,14 +13,17 @@
 Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Bring your own title files. One Windows download installs the launcher, runtime, shaders, and supporting libraries.
 
 <!-- whiskey:release:start -->
-## What's new in 1.1.2
+## What's new in 1.1.3
 
-- GTX 9 and 10, RX 400, 500, Vega and 5000, with the game on a hard drive: loading is meant to be faster. Reads take in their neighbours and go in the order they lie on the disk, and if Windows is on an SSD, up to 16 GB of what was loaded is copied there for next time. Nothing changes for games on an SSD
-- GTX 9 and 10, RX 400, 500, Vega and 5000: 6 GB cards such as the GTX 1060 get 192 MB of working memory for the world's shapes, not 128, important game data stays on the card when it is full, and more damaged reads are tried again
-- NOT TESTED on such a card yet. Their shaders do not have to be made again, but the first start after this update takes some minutes longer
-- GTX 16, RTX, RX 6000 and newer, Intel Arc: nothing new, the same as 1.1.1. The shaders do not have to be made again
+- Whiskey now finds new versions on GitHub by itself: press Update & Restart and it downloads the new version, checks it, replaces the old one and opens again. No more trips to the web page, and only the newest version stays in Whiskey's folder
+- All cards: a crash that could close the game after it moved you somewhere else (seen at the second teleport of the benchmark, and once on Dec 26) is fixed
+- All cards: fixes for the game standing still and closing 30 seconds later, and for freezes and crashes in long sessions. If it still freezes, the log now says where every part of the game stood
+- GeForce RTX: a graphics fault measured on an RTX 3070 Ti is fixed (copies that ran before their data was ready), ray reconstruction gets the 32 sample positions NVIDIA asks for instead of 18, and DLSS frame generation no longer runs beside the showing of a frame
+- All cards: shorter waits for the graphics card, and memory for small copies made ahead of time
+- GTX 9 and 10, RX 400, 500, Vega and 5000: the 6 GB fix announced for 1.1.2 did not turn on. It does now. NOT TESTED on such a card yet
+- The shaders do not have to be made again on any card
 
-[Earlier changes](CHANGELOG.md) · [Source for 1.1.2](source/1.1.2/Whiskey-1.1.2-source.zip)
+[Earlier changes](CHANGELOG.md) · [Source for 1.1.3](source/1.1.3/Whiskey-1.1.3-source.zip)
 <!-- whiskey:release:end -->
 
 ## Get running
@@ -34,11 +37,17 @@ Already using the older PowerShell updater? Close Whiskey and place the download
 <!-- whiskey:stats:start -->
 ## Benchmark performance
 
-No completed benchmark matching this release binary was found in the saved results.
+Latest completed **virage-reference** run matching the released runtime's SHA-256. Finished 2026-12-29 07:49 UTC.
+
+| Average FPS | Median FPS | 1% low FPS | P95 frame time | P99 frame time |
+| ---: | ---: | ---: | ---: | ---: |
+| **17.1** | **17.6** | **8.1** | 90.4 ms | 109.1 ms |
+
+**Test settings:** AMD Ryzen 5 3600X 6-Core Processor (12 threads), NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss quality, frame generation off.
 
 [Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
 
-**Development totals:** 18 versioned local builds · 111 compiled shaders in the runtime package.
+**Development totals:** 19 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>
