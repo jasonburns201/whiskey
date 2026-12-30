@@ -13,17 +13,15 @@
 Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Bring your own title files. One Windows download installs the launcher, runtime, shaders, and supporting libraries.
 
 <!-- whiskey:release:start -->
-## What's new in 1.1.3
+## What's new in 1.1.4
 
-- Whiskey now finds new versions on GitHub by itself: press Update & Restart and it downloads the new version, checks it, replaces the old one and opens again. No more trips to the web page, and only the newest version stays in Whiskey's folder
-- All cards: a crash that could close the game after it moved you somewhere else (seen at the second teleport of the benchmark, and once on Dec 26) is fixed
-- All cards: fixes for the game standing still and closing 30 seconds later, and for freezes and crashes in long sessions. If it still freezes, the log now says where every part of the game stood
-- GeForce RTX: a graphics fault measured on an RTX 3070 Ti is fixed (copies that ran before their data was ready), ray reconstruction gets the 32 sample positions NVIDIA asks for instead of 18, and DLSS frame generation no longer runs beside the showing of a frame
-- All cards: shorter waits for the graphics card, and memory for small copies made ahead of time
-- GTX 9 and 10, RX 400, 500, Vega and 5000: the 6 GB fix announced for 1.1.2 did not turn on. It does now. NOT TESTED on such a card yet
-- The shaders do not have to be made again on any card
+- **All cards** — Usual remains the default. Its 1.1.3 shader key (2e23df24e840) is unchanged. Keep the existing cache. A new driver or a cleared cache can still require preparation. Use the Mods tab for the shared folder and individual switches. Bring your own compatible mods and loader.
+- **GTX 1060, other GTX 9/10 and older cards** — Stay on Usual. No Native option for the 1060 and no changes to the older renderer.
+- **GTX 16 and other cards without all required features** — Use Usual. The launcher explains unsupported hardware.
+- **RTX, recent Radeon and Arc** — Native is optional where the card and driver pass the feature checks. For 8 GB cards try 1080p output. First Native start prepares a separate shader cache, allow 15–20 minutes. Play now can skip remaining pipeline preparation and leave more work for the first drive. Native starts with a separate copy of your saves. Later progress does not sync between engines.
+- **Native F1 → Display** — Match the launcher, choose one of nine themes or pick your own colors. Native is based on Darner by TrustNo1 and contributors. Performance varies. No speed gain has been established.
 
-[Earlier changes](CHANGELOG.md) · [Source for 1.1.3](source/1.1.3/Whiskey-1.1.3-source.zip)
+[Earlier changes](CHANGELOG.md) · [Source for 1.1.4](source/1.1.4/Whiskey-1.1.4-source.zip)
 <!-- whiskey:release:end -->
 
 ## Get running
@@ -37,17 +35,11 @@ Already using the older PowerShell updater? Close Whiskey and place the download
 <!-- whiskey:stats:start -->
 ## Benchmark performance
 
-Latest completed **virage-reference** run matching the released runtime's SHA-256. Finished 2026-12-29 07:49 UTC.
-
-| Average FPS | Median FPS | 1% low FPS | P95 frame time | P99 frame time |
-| ---: | ---: | ---: | ---: | ---: |
-| **17.1** | **17.6** | **8.1** | 90.4 ms | 109.1 ms |
-
-**Test settings:** AMD Ryzen 5 3600X 6-Core Processor (12 threads), NVIDIA GeForce RTX 3070 Ti, 1920x1080, series-s, dlss quality, frame generation off.
+No completed benchmark matching this release binary was found in the saved results.
 
 [Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
 
-**Development totals:** 19 versioned local builds · 111 compiled shaders in the runtime package.
+**Development totals:** 20 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>
