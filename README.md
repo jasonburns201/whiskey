@@ -13,15 +13,17 @@
 Whiskey runs a compatible Xbox Series title on Windows x64 using Direct3D 12. Bring your own title files. One Windows download installs the launcher, runtime, shaders, and supporting libraries.
 
 <!-- whiskey:release:start -->
-## What's new in 1.1.4
+## What's new in 1.1.6
 
-- **All cards** — Usual remains the default. Its 1.1.3 shader key (2e23df24e840) is unchanged. Keep the existing cache. A new driver or a cleared cache can still require preparation. Use the Mods tab for the shared folder and individual switches. Bring your own compatible mods and loader.
-- **GTX 1060, other GTX 9/10 and older cards** — Stay on Usual. No Native option for the 1060 and no changes to the older renderer.
-- **GTX 16 and other cards without all required features** — Use Usual. The launcher explains unsupported hardware.
-- **RTX, recent Radeon and Arc** — Native is optional where the card and driver pass the feature checks. For 8 GB cards try 1080p output. First Native start prepares a separate shader cache, allow 15–20 minutes. Play now can skip remaining pipeline preparation and leave more work for the first drive. Native starts with a separate copy of your saves. Later progress does not sync between engines.
-- **Native F1 → Display** — Match the launcher, choose one of nine themes or pick your own colors. Native is based on Darner by TrustNo1 and contributors. Performance varies. No speed gain has been established.
+- **All cards** — Usual stays the default and plays as in 1.1.5. Its shaders do not have to be made again (key 2e23df24e840), and Native keeps the shaders it made for 1.1.5. Only the benchmark changed in both engines: it no longer slows down what it measures.
+- **GTX 1060, other GTX 9/10 and older cards** — Nothing changes. Stay on Usual. No Native option for these cards.
+- **GTX 16 and other cards without all required features** — Nothing changes. Use Usual.
+- **RTX, recent Radeon and Arc (Native)** — More shaders are taken into memory before play on PCs with 20 GB of memory or more, from a longer list of what the game usually draws with. Shaders created beside a new one are loaded ahead of their first use. Some can still load in play.
+- **RTX, recent Radeon and Arc (Native)** — Guards for known crashes of the game's own code: vehicles, road junctions, animated people, missing bones and menu pages. A save still being made when the game is closed is waited for. What stops a start early is now written to crashes.log.
+- **AMD Ryzen 3000 processors (Native)** — A Native engine tuned for them is picked by itself. Every other processor gets the standard one.
+- No higher fps is claimed. In two test flights each on a Ryzen 5 3600X with an RTX 3070 Ti both versions ran at about 20 to 21 fps; 1.1.6 had no freeze over 150 ms, 1.1.5 had three. Native is based on Darner by TrustNo1 and contributors, with work from Tequila and Mandy (native/NOTICE.md).
 
-[Earlier changes](CHANGELOG.md) · [Source for 1.1.4](source/1.1.4/Whiskey-1.1.4-source.zip)
+[Earlier changes](CHANGELOG.md) · [Source for 1.1.6](source/1.1.6/Whiskey-1.1.6-source.zip)
 <!-- whiskey:release:end -->
 
 ## Get running
@@ -39,7 +41,7 @@ No completed benchmark matching this release binary was found in the saved resul
 
 [Per-pass FPS, frame pacing, VRAM, stutters, and PC telemetry](docs/BENCHMARK.md)
 
-**Development totals:** 20 versioned local builds · 111 compiled shaders in the runtime package.
+**Development totals:** 22 versioned local builds · 111 compiled shaders in the runtime package.
 <!-- whiskey:stats:end -->
 
 <details>
